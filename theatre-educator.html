@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lauren Klamm &mdash; Theatre Educator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           Lauren Klamm | Theatre Educator | theatre-educator.html
+           Palette: Deep velvet burgundy, aged gold, warm ivory, spotlight white
+           ============================================================ */
+
+        :root {
+            --curtain:    #1a0a0e;
+            --velvet:     #2d0d1a;
+            --burgundy:   #6b1a2e;
+            --rose:       #9e3a52;
+            --gold:       #c9952a;
+            --gold-light: #f0c040;
+            --ivory:      #faf5ee;
+            --warm-white: #fff9f2;
+            --text-dark:  #1a0a0e;
+            --text-mid:   #4a2030;
+            --text-light: #7a5060;
+            --border:     rgba(201,149,42,0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--curtain);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* ---- SPOTLIGHT CURSOR TRAIL (canvas overlay) ---- */
+        #spotlight-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.18;
+        }
+
+        /* ---- HERO HEADER ---- */
+        .hero {
+            position: relative;
+            background: linear-gradient(160deg, #1a0a0e 0%, #2d0d1a 40%, #1a0a0e 100%);
+            padding: 64px 48px 52px;
+            overflow: hidden;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px; left: 50%;
+            transform: translateX(-50%);
+            width: 340px; height: 340px;
+            background: radial-gradient(circle, rgba(201,149,42,0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-mask {
+            position: absolute;
+            font-size: 180px;
+            opacity: 0.04;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            letter-spacing: -8px;
+            user-select: none;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 4px 16px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 2px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 64px);
+            font-weight: 700;
+            color: var(--ivory);
+            letter-spacing: 1px;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 em {
+            color: var(--gold-light);
+            font-style: italic;
+        }
+
+        .hero .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(15px, 2.5vw, 20px);
+            font-style: italic;
+            color: rgba(250,245,238,0.7);
+            margin-bottom: 22px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-contact {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: rgba(250,245,238,0.55);
+        }
+
+        .hero-contact span::before {
+            content: '· ';
+            color: var(--gold);
+        }
+        .hero-contact span:first-child::before { content: ''; }
+
+        .hero-contact a { color: var(--gold-light); text-decoration: none; }
+        .hero-contact a:hover { text-decoration: underline; }
+
+        .divider-ornament {
+            text-align: center;
+            color: var(--gold);
+            font-size: 20px;
+            letter-spacing: 12px;
+            margin: 20px 0 0;
+            opacity: 0.7;
+        }
+
+        /* ---- EDUCATION SPOTLIGHT (always visible, never tabbed) ---- */
+        .edu-spotlight {
+            background: linear-gradient(135deg, var(--velvet) 0%, #3a1020 100%);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 40px 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .edu-spotlight .section-label {
+            text-align: center;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+        }
+
+        .edu-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .edu-card {
+            background: rgba(201,149,42,0.07);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--gold);
+            padding: 22px 24px;
+            border-radius: 2px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edu-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 60px; height: 60px;
+            background: radial-gradient(circle at bottom right, rgba(201,149,42,0.15), transparent 70%);
+        }
+
+        .edu-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+        }
+
+        .edu-card .degree {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--gold-light);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .edu-card .field {
+            font-size: 13px;
+            color: rgba(250,245,238,0.8);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .edu-card .institution {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ivory);
+            letter-spacing: 0.3px;
+        }
+
+        .edu-card .year {
+            font-size: 12px;
+            color: rgba(201,149,42,0.8);
+            margin-top: 3px;
+        }
+
+        .edu-card .detail {
+            margin-top: 10px;
+            font-size: 12px;
+            color: rgba(250,245,238,0.5);
+            line-height: 1.55;
+        }
+
+        /* ---- MISSION STATEMENT ---- */
+        .mission {
+            max-width: 780px;
+            margin: 36px auto 0;
+            text-align: center;
+            padding: 28px 36px;
+            border-top: 1px solid var(--border);
+        }
+
+        .mission .mission-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .mission p {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(15px, 2vw, 18px);
+            font-style: italic;
+            color: rgba(250,245,238,0.82);
+            line-height: 1.75;
+        }
+
+        .mission p strong {
+            color: var(--gold-light);
+            font-style: normal;
+        }
+
+        /* ---- MAIN CONTENT AREA ---- */
+        .main {
+            background: var(--ivory);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---- TABS ---- */
+        .tab-bar {
+            background: var(--velvet);
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-btn {
+            padding: 16px 32px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(250,245,238,0.5);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .tab-btn:hover { color: var(--gold-light); }
+
+        .tab-btn.active {
+            color: var(--gold-light);
+            border-bottom-color: var(--gold);
+        }
+
+        .tab-panel { display: none; padding: 44px 48px 56px; }
+        .tab-panel.active { display: block; }
+
+        /* ---- SECTION TITLES ---- */
+        .sec-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--burgundy);
+            margin-bottom: 6px;
+        }
+
+        .sec-rule {
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 80%);
+            margin-bottom: 28px;
+        }
+
+        /* ---- TIMELINE ---- */
+        .timeline { position: relative; padding-left: 32px; }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px; top: 8px; bottom: 8px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold) 0%, rgba(201,149,42,0.15) 100%);
+        }
+
+        .tl-item {
+            position: relative;
+            margin-bottom: 32px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .tl-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: -28px; top: 6px;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--ivory);
+            box-shadow: 0 0 0 2px var(--gold);
+        }
+
+        .tl-item:hover .tl-dot {
+            background: var(--gold-light);
+            box-shadow: 0 0 0 3px var(--gold-light), 0 0 12px rgba(240,192,64,0.4);
+        }
+
+        .tl-date {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .tl-role {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1px;
+        }
+
+        .tl-org {
+            font-size: 12.5px;
+            color: var(--burgundy);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .tl-body {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.65;
+        }
+
+        .tl-body ul { padding-left: 16px; }
+        .tl-body li { margin-bottom: 3px; }
+        .tl-body strong { color: var(--text-mid); }
+
+        .tl-tag {
+            display: inline-block;
+            margin-top: 8px;
+            margin-right: 4px;
+            padding: 2px 10px;
+            background: rgba(107,26,46,0.08);
+            border: 1px solid rgba(107,26,46,0.2);
+            border-radius: 20px;
+            font-size: 11px;
+            color: var(--burgundy);
+            font-weight: 500;
+        }
+
+        /* ---- SKILL BARS ---- */
+        .skills-section { max-width: 700px; }
+
+        .skill-group { margin-bottom: 32px; }
+
+        .skill-group-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--burgundy);
+            margin-bottom: 14px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(107,26,46,0.15);
+        }
+
+        .skill-item { margin-bottom: 14px; }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-mid);
+            margin-bottom: 5px;
+        }
+
+        .skill-label .pct { color: var(--gold); font-weight: 600; }
+
+        .skill-track {
+            height: 7px;
+            background: rgba(107,26,46,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--burgundy) 0%, var(--gold) 100%);
+            width: 0;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ---- QUOTE BLOCK ---- */
+        .pull-quote {
+            background: linear-gradient(135deg, var(--velvet) 0%, var(--burgundy) 100%);
+            color: var(--ivory);
+            padding: 36px 44px;
+            margin: 32px 0;
+            border-left: 4px solid var(--gold);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .pull-quote::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            color: var(--gold);
+            opacity: 0.3;
+            position: absolute;
+            top: 0px; left: 20px;
+            line-height: 1;
+        }
+
+        .pull-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            font-style: italic;
+            line-height: 1.7;
+            padding-left: 10px;
+        }
+
+        .pull-quote cite {
+            display: block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--gold-light);
+            font-style: normal;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding-left: 10px;
+        }
+
+        /* ---- CREDENTIAL BADGES ---- */
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            padding: 7px 16px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-gold {
+            background: rgba(201,149,42,0.12);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .badge-burg {
+            background: rgba(107,26,46,0.08);
+            border: 1px solid var(--burgundy);
+            color: var(--burgundy);
+        }
+
+        /* ---- COLLAB GRID ---- */
+        .collab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .collab-card {
+            background: var(--warm-white);
+            border: 1px solid rgba(107,26,46,0.12);
+            border-left: 3px solid var(--gold);
+            padding: 14px 16px;
+            border-radius: 2px;
+            transition: box-shadow 0.2s;
+        }
+
+        .collab-card:hover { box-shadow: 0 4px 16px rgba(107,26,46,0.12); }
+
+        .collab-card .name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .collab-card .type {
+            font-size: 11.5px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* ---- ABOUT TAB ---- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        @media (max-width: 700px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .tab-btn { padding: 14px 16px; font-size: 11px; letter-spacing: 1px; }
+            .tab-panel, .edu-spotlight { padding: 28px 20px; }
+            .hero { padding: 44px 20px 36px; }
+        }
+
+        /* ---- ACTIONS / PRINT ---- */
+        .page-actions {
+            background: var(--velvet);
+            padding: 24px 48px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 11px 28px;
+            border: none;
+            border-radius: 3px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-block;
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .btn-gold { background: var(--gold); color: var(--curtain); }
+        .btn-gold:hover { background: var(--gold-light); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--ivory);
+            border: 1px solid rgba(250,245,238,0.3);
+        }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+        @media print {
+            body { background: white; color: #1a1a1a; }
+            .tab-bar, .page-actions, #spotlight-canvas { display: none; }
+            .tab-panel { display: block !important; padding: 24px 0; }
+            .hero { background: #1a0a0e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .edu-spotlight { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .pull-quote { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .tl-item { opacity: 1; transform: none; }
+            .skill-fill { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Subtle spotlight canvas -->
+<canvas id="spotlight-canvas"></canvas>
+
+<!-- ======================================================
+     HERO
+     ====================================================== -->
+<header class="hero">
+    <div class="hero-mask">&#9679;&#9679;&#9679;</div>
+    <div class="hero-badge">Theatre &nbsp;&middot;&nbsp; Costume Design &nbsp;&middot;&nbsp; Education</div>
+    <h1>Lauren <em>Klamm</em></h1>
+    <div class="subtitle">Theatre Educator</div>
+    <div class="hero-contact">
+        <span>Stafford, VA</span>
+        <span>(607) 435-2384</span>
+        <span><a href="mailto:renklamm2@gmail.com">renklamm2@gmail.com</a></span>
+        <span><a href="LKlamm-Resume-2026.pdf" target="_blank">Full Resume &rarr;</a></span>
+    </div>
+    <div class="divider-ornament">&#9670; &nbsp; &#9670; &nbsp; &#9670;</div>
+</header>
+
+<!-- ======================================================
+     EDUCATION SPOTLIGHT — always visible
+     ====================================================== -->
+<section class="edu-spotlight">
+    <div class="section-label">Higher Education</div>
+    <div class="edu-cards">
+
+        <div class="edu-card">
+            <div class="degree">Master of Fine Arts</div>
+            <div class="field">Costume Design</div>
+            <div class="institution">Florida State University</div>
+            <div class="year">2010 &nbsp;&middot;&nbsp; Tallahassee, FL</div>
+            <div class="detail">Graduate terminal degree in theatrical costume design — encompassing design theory, period research, draping, rendering, and production collaboration across opera, dance, and drama.</div>
+        </div>
+
+        <div class="edu-card">
+            <div class="degree">Bachelor of Arts</div>
+            <div class="field">Theatre Design &amp; Technology</div>
+            <div class="institution">SUNY New Paltz</div>
+            <div class="year">2006 &nbsp;&middot;&nbsp; New Paltz, NY</div>
+            <div class="detail">Foundational training in all areas of theatrical production design: scenic, costume, lighting, and stagecraft — building the technical and artistic versatility that defines Lauren's career. Coursework included theatre history, dramatic theory, playwriting, and acting.</div>
+        </div>
+
+        <div class="edu-card">
+            <div class="degree">Virginia DOE Provisional License</div>
+            <div class="field">Elementary Education — Art</div>
+            <div class="institution">Commonwealth of Virginia</div>
+            <div class="year">2024 &nbsp;&middot;&nbsp; Praxis 5134 Passed</div>
+            <div class="detail">Bridges theatre arts expertise directly into the K–5 classroom. Passed the Praxis Art: Content &amp; Knowledge examination; completed Behavior Management in the Elementary Classroom at Univ. of Mary Washington (2025).</div>
+        </div>
+
+    </div>
+
+    <div class="mission">
+        <div class="mission-label">Mission Statement</div>
+        <p>
+            I came up in theatre, where <strong>the deadline is the deadline</strong> and the whole audience can see if you got it wrong.
+            That shapes how I think about everything &mdash; conservation work, lesson planning, sitting with a kid who can&rsquo;t yet read.
+            You figure out what something actually needs, you do the work, and you don&rsquo;t cut corners because the standard matters.
+            I&rsquo;ve spent my career making things and teaching people, and honestly <strong>those two things have always felt like the same job.</strong>
+            Whether I&rsquo;m in a theater or a classroom, I&rsquo;m trying to pass something real on &mdash; the kind of <strong>craft and care for the work</strong>
+            that the next generation of theatre artists deserves to inherit.
+        </p>
+    </div>
+</section>
+
+<!-- ======================================================
+     TAB NAVIGATION
+     ====================================================== -->
+<div class="tab-bar" role="tablist">
+    <button class="tab-btn active" role="tab" data-tab="theatre">Theatre Career</button>
+    <button class="tab-btn" role="tab" data-tab="education">Education Work</button>
+    <button class="tab-btn" role="tab" data-tab="skills">Skills &amp; Craft</button>
+    <button class="tab-btn" role="tab" data-tab="about">About</button>
+</div>
+
+<!-- ======================================================
+     MAIN CONTENT
+     ====================================================== -->
+<main class="main">
+
+    <!-- ---- TAB: THEATRE CAREER ---- -->
+    <div class="tab-panel active" id="tab-theatre" role="tabpanel">
+
+        <div class="sec-title">Theatre &amp; Design Career</div>
+        <div class="sec-rule"></div>
+
+        <div class="timeline" id="timeline-theatre">
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2011 &ndash; 2014</div>
+                <div class="tl-role">Head of Costume Craft Department</div>
+                <div class="tl-org">Washington National Opera &mdash; Costume Studio, Washington, DC</div>
+                <div class="tl-body">
+                    <ul>
+                        <li>Led a crew of up to <strong>four craft artisans</strong>, owning build lists, time estimates, and quality control under unmovable opening-night deadlines</li>
+                        <li>Translated designer intent into deliverables across full opera productions — the same translation skill later applied in the classroom: taking a learning objective and meeting a student exactly where they are</li>
+                        <li>Delivered complex builds on schedule in one of America&rsquo;s premier opera companies, combining artistic vision with precision project management</li>
+                    </ul>
+                    <span class="tl-tag">Opera</span>
+                    <span class="tl-tag">Craft Leadership</span>
+                    <span class="tl-tag">Production Management</span>
+                    <span class="tl-tag">Team Supervision</span>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2014 &ndash; 2018</div>
+                <div class="tl-role">Textile Conservation Technician &amp; Office Manager</div>
+                <div class="tl-org">Caring for Textiles — Textile Conservation Studio, Washington, DC</div>
+                <div class="tl-body">
+                    <ul>
+                        <li><strong>Sustained full business operations independently</strong> for up to three-month stretches while Senior Conservator was abroad — scheduling, client coordination, and project delivery</li>
+                        <li>Treated, mounted, and documented historic theatrical and museum textiles at the highest conservation standards</li>
+                        <li>Compiled supplier, expense, and profitability databases; built treatment plans alongside Senior Conservator Julia Brennan</li>
+                    </ul>
+                    <span class="tl-tag">Conservation</span>
+                    <span class="tl-tag">Historic Textiles</span>
+                    <span class="tl-tag">Office Management</span>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2018 &ndash; 2019</div>
+                <div class="tl-role">Freelance Textile Conservation Technician</div>
+                <div class="tl-org">Various Institutions — Washington, DC &amp; Bangkok, Thailand</div>
+                <div class="tl-body">
+                    <ul>
+                        <li>Treated and mounted textiles for international museum collections; prepared <strong>final treatment reports</strong> with full photo documentation</li>
+                        <li>Maintained conservation records in MOSAiC; delivered to international clients across cultures and continents</li>
+                    </ul>
+                    <span class="tl-tag">International</span>
+                    <span class="tl-tag">Freelance</span>
+                    <span class="tl-tag">Documentation</span>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2019 &ndash; 2021</div>
+                <div class="tl-role">Inventory Technician</div>
+                <div class="tl-org">The Valentine Museum — Costume &amp; Textile Department, Richmond, VA</div>
+                <div class="tl-body">
+                    <ul>
+                        <li>Built and maintained collection records in <strong>Proficio</strong> and Excel under strict cataloging guidelines</li>
+                        <li>Conducted provenance research and quality-control audits to keep the department&rsquo;s records authoritative</li>
+                        <li>Applied the same data discipline and precision to museum collections as now applied to student progress data</li>
+                    </ul>
+                    <span class="tl-tag">Museum Collections</span>
+                    <span class="tl-tag">Data Management</span>
+                    <span class="tl-tag">Provenance Research</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Notable Institutional Collaborations -->
+        <div style="margin-top: 40px;">
+            <div class="sec-title" style="font-size:18px;">Notable Institutional Collaborations</div>
+            <div class="sec-rule"></div>
+            <div class="collab-grid">
+                <div class="collab-card">
+                    <div class="name">Washington National Opera</div>
+                    <div class="type">Costume Craft — Production Staff</div>
+                </div>
+                <div class="collab-card">
+                    <div class="name">Smithsonian American Art Museum</div>
+                    <div class="type">Textile Conservation Project</div>
+                </div>
+                <div class="collab-card">
+                    <div class="name">Nat'l Museum of African American History &amp; Culture</div>
+                    <div class="type">Textile Conservation Project</div>
+                </div>
+                <div class="collab-card">
+                    <div class="name">Folger Shakespeare Library</div>
+                    <div class="type">Textile Conservation Project</div>
+                </div>
+                <div class="collab-card">
+                    <div class="name">Queen Sirikit Museum of Textiles</div>
+                    <div class="type">Bangkok, Thailand — International Project</div>
+                </div>
+                <div class="collab-card">
+                    <div class="name">The Valentine Museum</div>
+                    <div class="type">Costume &amp; Textile Collection</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ---- TAB: EDUCATION WORK ---- -->
+    <div class="tab-panel" id="tab-education" role="tabpanel">
+
+        <div class="sec-title">Education &amp; Teaching</div>
+        <div class="sec-rule"></div>
+
+        <div class="pull-quote">
+            <p>Teaching and running a costume shop are not that different. You know what opening night looks like, you know what &ldquo;good&rdquo; actually means, and the only way to get there is to start with the real person standing in front of you &mdash; not some idealized version of them.</p>
+            <cite>&mdash; Lauren Klamm</cite>
+        </div>
+
+        <div class="timeline" id="timeline-education">
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2025 &ndash; Present</div>
+                <div class="tl-role">Paraprofessional &mdash; Instructional Department</div>
+                <div class="tl-org">Winding Creek Elementary School &mdash; Stafford County Public Schools, Stafford, VA</div>
+                <div class="tl-body">
+                    <ul>
+                        <li>Prepares and implements <strong>Tier 2 and Tier 3 intervention</strong> lessons in Reading and Math for students in Grades 2&ndash;5</li>
+                        <li>Progress-monitors via <strong>Amplify</strong> to collect state-mandated data and inform instructional adjustments in real time</li>
+                        <li>Administers <strong>VALLS</strong> and <strong>DIBELS</strong> assessments with fidelity to state protocol</li>
+                        <li>Delivers instruction across Amplify, SPIRE, Empower, and Foundations Math curricula</li>
+                        <li>Collaborates daily with classroom teachers, Interventionists, and Administration</li>
+                        <li>Trusted to <strong>substitute teach</strong> across grade levels, demonstrating institutional reliability</li>
+                    </ul>
+                    <span class="tl-tag">Tier 2 / Tier 3</span>
+                    <span class="tl-tag">DIBELS &middot; VALLS</span>
+                    <span class="tl-tag">Amplify</span>
+                    <span class="tl-tag">SPIRE</span>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-date">2024</div>
+                <div class="tl-role">Elementary Art Educator &mdash; Provisionally Licensed</div>
+                <div class="tl-org">Spotsylvania County Public Schools, Spotsylvania, VA</div>
+                <div class="tl-body">
+                    <ul>
+                        <li>Held <strong>Virginia DOE Provisional Teaching License</strong> in Elementary Art Education; passed <strong>Praxis 5134 (Art: Content &amp; Knowledge)</strong></li>
+                        <li>Planned and delivered curriculum for <strong>Pre-K through 5th grade</strong>, including students with IEPs — bringing theatre design sensibility directly into visual arts instruction</li>
+                        <li>Managed classroom behavior with a <strong>reward-points system</strong>; completed IEP, dyslexia awareness, and child-abuse recognition training</li>
+                        <li>Connected theatrical concepts (visual storytelling, design thinking, perspective) to Virginia Standards of Learning art curriculum</li>
+                    </ul>
+                    <span class="tl-tag">Art Education</span>
+                    <span class="tl-tag">Pre-K &ndash; 5th Grade</span>
+                    <span class="tl-tag">IEP-Aware</span>
+                    <span class="tl-tag">SOL-Aligned</span>
+                </div>
+            </div>
+
+            <div class="tl-item">
+                <div class="tl-dot"></div>
+                <div class="tl-date">Fall 2025</div>
+                <div class="tl-role">Continuing Education</div>
+                <div class="tl-org">University of Mary Washington</div>
+                <div class="tl-body">
+                    Completed <strong>Behavior Management in the Elementary Classroom</strong> — deepening instructional toolset with evidence-based classroom management strategies.
+                    <br><br>
+                    <span class="tl-tag">Behavior Management</span>
+                    <span class="tl-tag">Professional Development</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="margin-top: 36px;">
+            <div class="sec-title" style="font-size:18px;">Credentials &amp; Certifications</div>
+            <div class="sec-rule"></div>
+            <div class="badges-row">
+                <span class="badge badge-gold">VA DOE Provisional License — Elementary Education</span>
+                <span class="badge badge-gold">Praxis 5134 Passed — Art: Content &amp; Knowledge</span>
+                <span class="badge badge-burg">Handle With Care Certified</span>
+                <span class="badge badge-burg">CPR / AED Trained</span>
+                <span class="badge badge-burg">Dyslexia Awareness Training</span>
+                <span class="badge badge-burg">Child-Abuse Recognition Training</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ---- TAB: SKILLS & CRAFT ---- -->
+    <div class="tab-panel" id="tab-skills" role="tabpanel">
+
+        <div class="sec-title">Skills &amp; Craft</div>
+        <div class="sec-rule"></div>
+
+        <div class="skills-section">
+
+            <div class="skill-group">
+                <div class="skill-group-title">Theatre &amp; Design Arts</div>
+
+                <div class="skill-item">
+                    <div class="skill-label"><span>Costume Design &amp; Construction</span><span class="pct">95%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Textile Conservation &amp; Treatment</span><span class="pct">90%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Pattern Drafting &amp; Draping</span><span class="pct">88%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Period Research &amp; Design Rendering</span><span class="pct">85%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Production &amp; Crew Management</span><span class="pct">92%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <div class="skill-group-title">Education &amp; Instruction</div>
+
+                <div class="skill-item">
+                    <div class="skill-label"><span>Visual Arts Curriculum Design (K–5)</span><span class="pct">88%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Differentiated Instruction (Tier 2/3)</span><span class="pct">90%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Classroom &amp; Behavior Management</span><span class="pct">85%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Assessment Administration (VALLS / DIBELS)</span><span class="pct">95%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <div class="skill-group-title">Data &amp; Technology</div>
+
+                <div class="skill-item">
+                    <div class="skill-label"><span>Microsoft Excel (Power Query / Pivot)</span><span class="pct">88%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Amplify mCLASS Progress Monitoring</span><span class="pct">90%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Adobe Photoshop / Corel Painter</span><span class="pct">80%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label"><span>Collection Management (Proficio / MOSAiC)</span><span class="pct">85%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ---- TAB: ABOUT ---- -->
+    <div class="tab-panel" id="tab-about" role="tabpanel">
+
+        <div class="sec-title">About Lauren</div>
+        <div class="sec-rule"></div>
+
+        <div class="about-grid">
+            <div>
+                <p style="font-size:14px; line-height:1.75; color:var(--text-light); margin-bottom:18px;">
+                    Lauren Klamm is a <strong style="color:var(--text-dark);">theatre designer, textile conservator, and educator</strong> whose career spans the production floor of the Washington National Opera to the reading intervention rooms of Stafford County Public Schools.
+                </p>
+                <p style="font-size:14px; line-height:1.75; color:var(--text-light); margin-bottom:18px;">
+                    Holding an <strong style="color:var(--text-dark);">MFA in Costume Design from Florida State University</strong> and a <strong style="color:var(--text-dark);">BA in Theatre Design &amp; Technology from SUNY New Paltz</strong>, Lauren brings a master craftsperson&rsquo;s precision, a designer&rsquo;s eye for the individual, and an educator&rsquo;s patience to every role she occupies.
+                </p>
+                <p style="font-size:14px; line-height:1.75; color:var(--text-light);">
+                    Her work at international institutions — from the Smithsonian to the Queen Sirikit Museum of Textiles in Bangkok — gave her a global perspective on material culture and storytelling through objects. That same storytelling instinct now drives how she connects struggling elementary students to the joy of learning.
+                </p>
+            </div>
+            <div>
+                <div class="pull-quote" style="margin:0;">
+                    <p>Teaching and running a costume shop are not that different. You know what opening night looks like, you know what &ldquo;good&rdquo; actually means, and the only way to get there is to start with the real person standing in front of you &mdash; not some idealized version of them.</p>
+                    <cite>&mdash; Lauren Klamm</cite>
+                </div>
+
+                <div style="margin-top:22px;">
+                    <div style="font-size:11px; font-weight:600; letter-spacing:2px; color:var(--burgundy); text-transform:uppercase; margin-bottom:10px;">Key Attributes</div>
+                    <div class="badges-row">
+                        <span class="badge badge-burg">Precision-Driven</span>
+                        <span class="badge badge-burg">Data-Fluent</span>
+                        <span class="badge badge-burg">Design Thinker</span>
+                        <span class="badge badge-burg">Student-Centered</span>
+                        <span class="badge badge-burg">Deadline-Ready</span>
+                        <span class="badge badge-gold">MFA — Costume Design</span>
+                        <span class="badge badge-gold">VA DOE Licensed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- ======================================================
+     ACTIONS
+     ====================================================== -->
+<footer class="page-actions no-print">
+    <button class="btn btn-gold" onclick="window.print()">&#x1F5A8;&nbsp; Print / Save as PDF</button>
+    <a class="btn btn-outline" href="index.html">Full Resume &rarr;</a>
+    <a class="btn btn-outline" href="performance-data.html">SOL Growth Data &rarr;</a>
+</footer>
+
+<!-- ======================================================
+     JAVASCRIPT
+     ====================================================== -->
+<script>
+    // ---- TAB SWITCHING ----
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabPanels.forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + target).classList.add('active');
+
+            // Trigger animations for newly visible tab
+            if (target === 'skills') animateSkills();
+            animateTimeline();
+        });
+    });
+
+    // ---- INTERSECTION OBSERVER: timeline items ----
+    function animateTimeline() {
+        const items = document.querySelectorAll('.tl-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 120);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        items.forEach(item => observer.observe(item));
+    }
+
+    // ---- SKILL BAR ANIMATION ----
+    let skillsAnimated = false;
+
+    function animateSkills() {
+        if (skillsAnimated) return;
+        skillsAnimated = true;
+        const fills = document.querySelectorAll('.skill-fill');
+        fills.forEach((fill, i) => {
+            const target = fill.dataset.width;
+            setTimeout(() => {
+                fill.style.width = target + '%';
+            }, i * 60);
+        });
+    }
+
+    // Auto-animate if skills tab is visible on first paint
+    document.addEventListener('DOMContentLoaded', () => {
+        animateTimeline();
+        const skillPanel = document.getElementById('tab-skills');
+        if (skillPanel && skillPanel.classList.contains('active')) animateSkills();
+    });
+
+    // ---- SUBTLE SPOTLIGHT CANVAS ----
+    (function () {
+        const canvas = document.getElementById('spotlight-canvas');
+        const ctx = canvas.getContext('2d');
+        let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        let current = { x: mouse.x, y: mouse.y };
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        document.addEventListener('mousemove', e => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        function lerp(a, b, t) { return a + (b - a) * t; }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            current.x = lerp(current.x, mouse.x, 0.07);
+            current.y = lerp(current.y, mouse.y, 0.07);
+
+            const grd = ctx.createRadialGradient(
+                current.x, current.y, 0,
+                current.x, current.y, 280
+            );
+            grd.addColorStop(0, 'rgba(201,149,42,0.55)');
+            grd.addColorStop(1, 'rgba(201,149,42,0)');
+            ctx.fillStyle = grd;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            requestAnimationFrame(draw);
+        }
+        draw();
+    })();
+
+    // ---- PRINT: show all panels ----
+    window.addEventListener('beforeprint', () => {
+        tabPanels.forEach(p => p.style.display = 'block');
+        document.querySelectorAll('.skill-fill').forEach(f => {
+            f.style.width = f.dataset.width + '%';
+        });
+    });
+    window.addEventListener('afterprint', () => {
+        tabPanels.forEach(p => p.style.display = '');
+        // Re-apply active state
+        tabPanels.forEach(p => {
+            if (!p.classList.contains('active')) p.style.display = 'none';
+        });
+    });
+</script>
+
+</body>
+</html>
